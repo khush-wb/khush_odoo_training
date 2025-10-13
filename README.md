@@ -1,0 +1,1 @@
+# khush_odoo_training
