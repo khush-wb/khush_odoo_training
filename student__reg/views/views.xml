@@ -14,6 +14,21 @@
       </field>
     </record>
 
+    <record model="ir.ui.view" id="student__reg.form">
+      <field name="name">Student_Reg form</field>
+      <field name="model">student__reg.student__reg</field>
+      <field name="arch" type="xml">
+        <form string="Student_Reg Form">
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="value"/>
+              <field name="value2"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
 
     <!-- actions opening views on models -->
 

@@ -25,8 +25,8 @@ class student__reg(models.Model):
         ('2', 'High')
     ], string="Priority")
 
-    partner_id = fields.Many2one('res.partner', string="Customer")
-    line_ids = fields.One2many('sale.order.line', 'order_id', string="Order Lines")
+    partner_id = fields.Many2one('res.partner', required=True, string="Customer")
+    line_ids = fields.One2many('sale.order.line', 'order_id', help="Order Lines",string="Order Lines")
     tag_ids = fields.Many2many('product.tag', string="Tags")
 
 
