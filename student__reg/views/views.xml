@@ -1,6 +1,6 @@
 <odoo>
   <data>
-    <!-- explicit list view definitionss -->
+    <!-- explicit list view definitionss- -->
 
     <record model="ir.ui.view" id="student__reg.list">
       <field name="name">Student_Reg list</field>
