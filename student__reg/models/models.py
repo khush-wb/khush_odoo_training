@@ -36,4 +36,60 @@ class student__reg(models.Model):
             record.value2 = float(record.value) / 100
 
 
+class SaleOrder(models.Model):
+    _inherit = 'sale.order'
+    
+    # Currency Rate
+    currency_rate = fields.Float(
+        string='Currency Rate',
+        compute='_compute_currency_rate',
+        store=True,
+        digits=(12, 6),
+        group_operator='avg',
+        help='Exchange rate applied'
+    )
+    partner_id = fields.Many2one('res.partner', string="Customersssss")
+    # Margin
+    margin = fields.Float(
+        string='Margin',
+        
+        store=True,
+        group_operator='sum',
+        help='Total margin amount'
+    )
+    
+    # Tax Amount (use existing field)
+    # amount_tax already exists in sale.order, don't redefine
+    
+    # Additional measures
+    margin_percent = fields.Float(
+        string='Customer ',
+        store=True,
+        group_operator='avg',
+        help='Margin percentage'
+    )
+    
+    order_count = fields.Integer(
+        string='Order Count',
+        default=1,
+        group_operator='sum',
+        help='Number of orders'
+    )
+    
+    
+    
+# FIXED: SaleOrderLine compatibility-
+class SaleOrderLine(models.Model):
+    _inherit = 'sale.order.line'
+    
+    # Ensure margin field exists
+    margin = fields.Float(
+        string='CCMargin',
+        store=True,
+        help='Line margin amount'
+    )
+    
+   
+
+
 
