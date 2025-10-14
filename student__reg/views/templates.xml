@@ -1,0 +1,24 @@
+<odoo>
+    <!-- Graph View with Customer Field Measures -->
+  <!-- Pivot View for Customer Analysis -->
+  <record id="view_sale_order_pivot_customer" model="ir.ui.view">
+      <field name="name">sale.order.pivot.customer</field>
+      <field name="model">sale.order</field>
+      <field name="arch" type="xml">
+          <pivot string="Sales Analysis by Customer" sample="1">
+              <!-- Customer as- row -->
+              <field name="partner_id" type="col"/>
+              <field name="user_id" type="row"/>
+              <!-- Date as column -->
+              <field name="date_order" type="col" interval="month"/>
+              
+              <!-- Measures -->
+              <!-- <field name="amount_total" type="measure"/>
+              <field name="amount_untaxed" type="measure"/> -->
+              <field name="margin" type="measure"/>
+          </pivot>
+      </field>
+  </record>
+
+
+</odoo>
