@@ -6,7 +6,7 @@
       <field name="name">Student_Reg list</field>
       <field name="model">student__reg.student__reg</field>
       <field name="arch" type="xml">
-        <list>
+        <list editable="false"> 
           <field name="name"/>
           <field name="value"/>
           <field name="value2"/>
